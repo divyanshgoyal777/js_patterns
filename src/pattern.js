@@ -3,10 +3,9 @@ const filledRectangle = (rows, cols) => {
 };
 
 const generatePattern = (args) => {
-  const rows = args[1];
-  const cols = args[2];
+  const [operation, rows, cols] = args;
 
-  switch (args[0]) {
+  switch (operation) {
     case "filled-rectangle":
       const pattern = filledRectangle(rows, cols);
       return pattern;
