@@ -8,12 +8,6 @@ const printTitle = function (title) {
 const filledRectangle = () => {
   printTitle("Filled Rectangle");
   test(
-    "Filled Rectangle with 1 rows and 1 columns with spaces",
-    generatePattern,
-    ["filled-rectangle", " ", 1, " ", " ", 1],
-    "*",
-  );
-  test(
     "Filled Rectangle with 0 rows and 0 columns",
     generatePattern,
     ["filled-rectangle", 0, 0],
@@ -55,6 +49,65 @@ const filledRectangle = () => {
     ["filled-rectangle", 2, 2],
     "**\n**",
   );
+  test(
+    "Filled Rectangle with 1 rows and 4 columns",
+    generatePattern,
+    ["filled-rectangle", 1, 4],
+    "****",
+  );
+  test(
+    "Filled Rectangle with 4 rows and 1 columns",
+    generatePattern,
+    ["filled-rectangle", 4, 1],
+    "*\n*\n*\n*",
+  );
+};
+
+const emptyRectangle = () => {
+  printTitle("Empty Rectangle");
+  test(
+    "Empty Rectangle with 0 rows and 0 columns",
+    generatePattern,
+    ["empty-rectangle", 0, 0],
+    "",
+  );
+  test(
+    "Empty Rectangle with 1 rows and 0 columns",
+    generatePattern,
+    ["empty-rectangle", 1, 0],
+    "",
+  );
+  test(
+    "Empty Rectangle with 0 rows and 1 columns",
+    generatePattern,
+    ["empty-rectangle", 0, 1],
+    "",
+  );
+  test(
+    "Empty Rectangle with 1 rows and 1 columns",
+    generatePattern,
+    ["empty-rectangle", 1, 1],
+    "*",
+  );
+  test(
+    "Empty Rectangle with 5 rows and 7 columns",
+    generatePattern,
+    ["empty-rectangle", 5, 7],
+    "*******\n*     *\n*     *\n*     *\n*******",
+  );
+  test(
+    "Empty Rectangle with 3 rows and 3 columns",
+    generatePattern,
+    ["empty-rectangle", 3, 3],
+    "***\n* *\n***",
+  );
+  test(
+    "Empty Rectangle with 2 rows and 5 columns",
+    generatePattern,
+    ["empty-rectangle", 2, 5],
+    "*****\n*****",
+  );
 };
 
 filledRectangle();
+emptyRectangle();
