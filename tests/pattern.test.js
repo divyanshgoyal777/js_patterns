@@ -107,6 +107,18 @@ const emptyRectangle = () => {
     ["empty-rectangle", 2, 5],
     "*****\n*****",
   );
+  test(
+    "Empty Rectangle with 1 rows and 4 columns",
+    generatePattern,
+    ["empty-rectangle", 1, 4],
+    "****",
+  );
+  test(
+    "Empty Rectangle with 4 rows and 1 columns",
+    generatePattern,
+    ["empty-rectangle", 4, 1],
+    "*\n*\n*\n*",
+  );
 };
 
 filledRectangle();
