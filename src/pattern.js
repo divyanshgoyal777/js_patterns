@@ -7,12 +7,10 @@ const emptyRectangle = (rows, cols) => {
   if (cols === 1) return "*\n".repeat(rows).trim();
   if (rows === 1) return "*".repeat(cols).trim();
 
-  return (
-    "*".repeat(cols) +
-    "\n" +
-    ("*" + " ".repeat(cols - 2) + "*" + "\n").repeat(rows - 2) +
-    "*".repeat(cols)
-  ).trim();
+  const delimiter = "*".repeat(cols);
+  const field = ("*" + " ".repeat(cols - 2) + "*" + "\n").repeat(rows - 2);
+
+  return (delimiter + "\n" + field + delimiter).trim();
 };
 
 const alternatePattern = (rows, cols) => {
