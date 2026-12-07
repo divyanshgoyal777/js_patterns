@@ -24,10 +24,16 @@ const alternatePattern = (rows, cols) => {
   return pattern.trim();
 };
 
+const leftTriangle = (size) => {
+  if (size === 0) return "";
+  return (leftTriangle(size - 1) + "\n" + "*".repeat(size)).trim();
+};
+
 const func = {
   "filled-rectangle": filledRectangle,
   "empty-rectangle": emptyRectangle,
   alternate: alternatePattern,
+  "left-triangle": leftTriangle,
 };
 
 const generatePattern = (args) => {

@@ -179,6 +179,31 @@ const alternatePattern = () => {
   );
 };
 
+const leftTriangle = () => {
+  printTitle("Left triangle");
+  test("Left triangle with 0 size", generatePattern, ["left-triangle", 0], "");
+  test("Left triangle with 1 size", generatePattern, ["left-triangle", 1], "*");
+  test(
+    "Left triangle with 4 size",
+    generatePattern,
+    ["left-triangle", 4],
+    "*\n**\n***\n****",
+  );
+  test(
+    "Left triangle with 6 size",
+    generatePattern,
+    ["left-triangle", 6],
+    "*\n**\n***\n****\n*****\n******",
+  );
+  test(
+    "Left triangle with 10 size",
+    generatePattern,
+    ["left-triangle", 10],
+    "*\n**\n***\n****\n*****\n******\n*******\n********\n*********\n**********",
+  );
+};
+
 filledRectangle();
 emptyRectangle();
 alternatePattern();
+leftTriangle();
