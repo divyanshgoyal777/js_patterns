@@ -3,7 +3,8 @@ const filledRectangle = (rows, cols) => {
 };
 
 const generatePattern = (args) => {
-  const [operation, rows, cols] = args;
+  const argsWithNoSpaces = args.filter((a) => a !== " ");
+  const [operation, rows, cols] = argsWithNoSpaces;
 
   switch (operation) {
     case "filled-rectangle":
