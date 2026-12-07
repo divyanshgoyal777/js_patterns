@@ -16,10 +16,11 @@ const emptyRectangle = (rows, cols) => {
 };
 
 const alternatePattern = (rows, cols) => {
+  const symbol = ["*", "-"];
   let pattern = "";
 
   for (let i = 0; i < rows; i++) {
-    pattern += i % 2 === 0 ? "*".repeat(cols) + "\n" : "-".repeat(cols) + "\n";
+    pattern += symbol[i % 2].repeat(cols) + "\n";
   }
 
   return pattern.trim();
