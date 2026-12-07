@@ -1,3 +1,5 @@
+const symbol = { 0: "*", 1: "-" };
+
 const masterReduce = (reducer, rows) => {
   return [..." ".repeat(rows)].reduce((acc, e, i) => reducer(acc, i), "");
 };
@@ -5,9 +7,7 @@ const masterReduce = (reducer, rows) => {
 const filledRectangle = (rows, cols) => ("*".repeat(cols) + "\n").repeat(rows);
 
 const emptyRectangle = (rows, cols) => {
-  if (rows < 1 || cols < 1) return "";
-  if (cols === 1) return "*\n".repeat(rows);
-  if (rows === 1) return "*".repeat(cols);
+  if (rows < 2 || cols < 2) return filledRectangle(rows, cols);
 
   const delimiter = "*".repeat(cols) + "\n";
   const field = masterReduce(
@@ -18,34 +18,21 @@ const emptyRectangle = (rows, cols) => {
   return delimiter + field + delimiter;
 };
 
-const alternatePattern = (rows, cols) => {
-  const row = { 0: "*".repeat(cols) + "\n", 1: "-".repeat(cols) + "\n" };
+const alternatePattern = (rows, cols) =>
+  masterReduce((acc, i) => acc + symbol[i % 2].repeat(cols) + "\n", rows);
 
-  return masterReduce((acc, i) => acc + row[i % 2], rows);
-};
+const leftTriangle = (size) =>
+  masterReduce((acc, i) => acc + "*".repeat(i) + "\n", size) + "*".repeat(size);
 
-const leftTriangle = (size) => {
-  return (
-    masterReduce((acc, i) => acc + "*".repeat(i) + "\n", size) +
-    "*".repeat(size)
-  );
-};
+const leftEmptyTriangle = (size) =>
+  size <= 1
+    ? filledRectangle(size, size)
+    : "*\n" +
+      masterReduce((acc, i) => acc + "*" + " ".repeat(i) + "*\n", size - 2) +
+      "*".repeat(size);
 
-const leftEmptyTriangle = (size) => {
-  if (size <= 1) return filledRectangle(size, size);
-
-  return (
-    "*\n" +
-    masterReduce((acc, i) => acc + "*" + " ".repeat(i) + "*\n", size - 2) +
-    "*".repeat(size)
-  );
-};
-
-const leftAlternateTriangle = (size) => {
-  const row = { 0: "*", 1: "-" };
-
-  return masterReduce((acc, i) => acc + row[i % 2].repeat(i + 1) + "\n", size);
-};
+const leftAlternateTriangle = (size) =>
+  masterReduce((acc, i) => acc + symbol[i % 2].repeat(i + 1) + "\n", size);
 
 const func = {
   "filled-rectangle": filledRectangle,
