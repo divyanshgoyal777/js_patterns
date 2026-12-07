@@ -2,18 +2,15 @@ const filledRectangle = (rows, cols) => {
   return ("*".repeat(Number(cols)) + "\n").repeat(Number(rows)).trim();
 };
 
+const func = {
+  "filled-rectangle": filledRectangle,
+};
+
 const generatePattern = (args) => {
   const argsWithNoSpaces = args.filter((a) => a !== " ");
   const [operation, rows, cols] = argsWithNoSpaces;
 
-  switch (operation) {
-    case "filled-rectangle":
-      const pattern = filledRectangle(rows, cols);
-      return pattern;
-
-    default:
-      break;
-  }
+  return func[operation](rows, cols);
 };
 
 module.exports = { generatePattern };
