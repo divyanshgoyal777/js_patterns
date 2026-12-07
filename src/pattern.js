@@ -25,8 +25,9 @@ const alternatePattern = (rows, cols) => {
 };
 
 const leftTriangle = (size) => {
-  if (size === 0) return "";
-  return (leftTriangle(size - 1) + "\n" + "*".repeat(size)).trim();
+  return size === 0
+    ? ""
+    : (leftTriangle(size - 1) + "\n" + "*".repeat(size)).trim();
 };
 
 const func = {
