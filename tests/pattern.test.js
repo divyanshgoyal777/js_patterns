@@ -121,5 +121,64 @@ const emptyRectangle = () => {
   );
 };
 
+const alternatePattern = () => {
+  printTitle("Alternate");
+  test(
+    "Alternate with 0 rows and 0 columns",
+    generatePattern,
+    ["alternate", 0, 0],
+    "",
+  );
+  test(
+    "Alternate with 1 rows and 0 columns",
+    generatePattern,
+    ["alternate", 1, 0],
+    "",
+  );
+  test(
+    "Alternate with 0 rows and 1 columns",
+    generatePattern,
+    ["alternate", 0, 1],
+    "",
+  );
+  test(
+    "Alternate with 1 rows and 1 columns",
+    generatePattern,
+    ["alternate", 1, 1],
+    "*",
+  );
+  test(
+    "Alternate with 3 rows and 6 columns",
+    generatePattern,
+    ["alternate", 3, 6],
+    "******\n------\n******",
+  );
+  test(
+    "Alternate with 4 rows and 5 columns",
+    generatePattern,
+    ["alternate", 4, 5],
+    "*****\n-----\n*****\n-----",
+  );
+  test(
+    "Alternate with 5 rows and 3 columns",
+    generatePattern,
+    ["alternate", 5, 3],
+    "***\n---\n***\n---\n***",
+  );
+  test(
+    "Alternate with 1 rows and 4 columns",
+    generatePattern,
+    ["alternate", 1, 4],
+    "****",
+  );
+  test(
+    "Alternate with 4 rows and 1 columns",
+    generatePattern,
+    ["alternate", 4, 1],
+    "*\n-\n*\n-",
+  );
+};
+
 filledRectangle();
 emptyRectangle();
+alternatePattern();

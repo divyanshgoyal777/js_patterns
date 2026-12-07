@@ -15,9 +15,24 @@ const emptyRectangle = (rows, cols) => {
   ).trim();
 };
 
+const alternatePattern = (rows, cols) => {
+  let pattern = "";
+
+  for (let i = 0; i < rows; i++) {
+    if (i % 2 === 0) {
+      pattern += "*".repeat(cols) + "\n";
+    } else {
+      pattern += "-".repeat(cols) + "\n";
+    }
+  }
+
+  return pattern.trim();
+};
+
 const func = {
   "filled-rectangle": filledRectangle,
   "empty-rectangle": emptyRectangle,
+  alternate: alternatePattern,
 };
 
 const generatePattern = (args) => {
