@@ -6,7 +6,31 @@ const printTitle = function (title) {
 };
 
 const filledRectangle = () => {
-  printTitle("Filled Rectangles");
+  printTitle("Filled Rectangle");
+  test(
+    "Filled Rectangle with 0 rows and 0 columns",
+    generatePattern,
+    ["filled-rectangle", 0, 0],
+    "",
+  );
+  test(
+    "Filled Rectangle with 0 rows and 1 columns",
+    generatePattern,
+    ["filled-rectangle", 0, 1],
+    "",
+  );
+  test(
+    "Filled Rectangle with 1 rows and 0 columns",
+    generatePattern,
+    ["filled-rectangle", 1, 0],
+    "",
+  );
+  test(
+    "Filled Rectangle with 1 rows and 1 columns",
+    generatePattern,
+    ["filled-rectangle", 1, 1],
+    "*",
+  );
   test(
     "Filled Rectangle with 5 rows and 4 columns",
     generatePattern,
