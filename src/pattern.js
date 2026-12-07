@@ -1,19 +1,25 @@
-const generatePattern = (args) => {
+const filledRectangle = (rows, cols) => {
   let pattern = "";
+
+  [..." ".repeat(rows)].reduce(() => {
+    pattern += "*".repeat(cols) + "\n";
+  }, "");
+
+  return pattern.trim();
+};
+
+const generatePattern = (args) => {
+  const rows = args[1];
+  const cols = args[2];
 
   switch (args[0]) {
     case "filled-rectangle":
-      for (let i = 0; i < args[1]; i++) {
-        pattern += "*".repeat(args[2]);
-        pattern += "\n";
-      }
-      break;
+      const pattern = filledRectangle(rows, cols);
+      return pattern;
 
     default:
       break;
   }
-
-  return pattern.slice(0, pattern.length - 1);
 };
 
 module.exports = { generatePattern };
