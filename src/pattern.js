@@ -1,11 +1,5 @@
 const filledRectangle = (rows, cols) => {
-  let pattern = "";
-
-  [..." ".repeat(rows)].reduce(() => {
-    pattern += "*".repeat(cols) + "\n";
-  }, "");
-
-  return pattern.trim();
+  return ("*".repeat(cols) + "\n").repeat(rows).trim();
 };
 
 const generatePattern = (args) => {
