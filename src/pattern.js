@@ -1,11 +1,11 @@
 const filledRectangle = (rows, cols) => {
-  return ("*".repeat(Number(cols)) + "\n").repeat(Number(rows)).trim();
+  return ("*".repeat(cols) + "\n").repeat(rows).trim();
 };
 
 const emptyRectangle = (rows, cols) => {
-  if (Number(rows) < 1 || Number(cols) < 1) return "";
-  if (Number(cols) === 1) return "*\n".repeat(rows).trim();
-  if (Number(rows) === 1) return "*".repeat(cols).trim();
+  if (rows < 1 || cols < 1) return "";
+  if (cols === 1) return "*\n".repeat(rows).trim();
+  if (rows === 1) return "*".repeat(cols).trim();
 
   return (
     "*".repeat(cols) +
@@ -24,7 +24,7 @@ const generatePattern = (args) => {
   const argsWithNoSpaces = args.filter((a) => a !== " ");
   const [operation, rows, cols] = argsWithNoSpaces;
 
-  return func[operation](rows, cols);
+  return func[operation](Number(rows), Number(cols));
 };
 
 module.exports = { generatePattern };
