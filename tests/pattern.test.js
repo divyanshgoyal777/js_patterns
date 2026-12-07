@@ -204,7 +204,7 @@ const leftTriangle = () => {
 };
 
 const leftEmptyTriangle = () => {
-  printTitle("Left Empty triangle");
+  printTitle("Left empty triangle");
   test(
     "Left empty triangle with 0 size",
     generatePattern,
@@ -249,8 +249,55 @@ const leftEmptyTriangle = () => {
   );
 };
 
+const leftAlternateTriangle = () => {
+  printTitle("Left alternate triangle");
+  test(
+    "Left alternate triangle with 0 size",
+    generatePattern,
+    ["left-alternate-triangle", 0],
+    "",
+  );
+  test(
+    "Left alternate triangle with 1 size",
+    generatePattern,
+    ["left-alternate-triangle", 1],
+    "*",
+  );
+  test(
+    "Left alternate triangle with 2 size",
+    generatePattern,
+    ["left-alternate-triangle", 2],
+    "*\n--",
+  );
+  test(
+    "Left alternate triangle with 3 size",
+    generatePattern,
+    ["left-alternate-triangle", 3],
+    "*\n--\n***",
+  );
+  test(
+    "Left alternate triangle with 4 size",
+    generatePattern,
+    ["left-alternate-triangle", 4],
+    "*\n--\n***\n----",
+  );
+  test(
+    "Left alternate triangle with 6 size",
+    generatePattern,
+    ["left-alternate-triangle", 6],
+    "*\n--\n***\n----\n*****\n------",
+  );
+  test(
+    "Left alternate triangle with 10 size",
+    generatePattern,
+    ["left-alternate-triangle", 10],
+    "*\n--\n***\n----\n*****\n------\n*******\n--------\n*********\n----------",
+  );
+};
+
 filledRectangle();
 emptyRectangle();
 alternatePattern();
 leftTriangle();
 leftEmptyTriangle();
+leftAlternateTriangle();

@@ -1,33 +1,34 @@
-const filledRectangle = (rows, cols) => {
-  return ("*".repeat(cols) + "\n").repeat(rows).trim();
+const masterReduce = (reducer, rows) => {
+  return [..." ".repeat(rows)].reduce((acc, e, i) => reducer(acc, i), "");
 };
+
+const filledRectangle = (rows, cols) => ("*".repeat(cols) + "\n").repeat(rows);
 
 const emptyRectangle = (rows, cols) => {
   if (rows < 1 || cols < 1) return "";
-  if (cols === 1) return "*\n".repeat(rows).trim();
-  if (rows === 1) return "*".repeat(cols).trim();
+  if (cols === 1) return "*\n".repeat(rows);
+  if (rows === 1) return "*".repeat(cols);
 
-  const delimiter = "*".repeat(cols);
-  const field = ("*" + " ".repeat(cols - 2) + "*" + "\n").repeat(rows - 2);
+  const delimiter = "*".repeat(cols) + "\n";
+  const field = masterReduce(
+    (acc) => acc + "*" + " ".repeat(cols - 2) + "*" + "\n",
+    rows - 2,
+  );
 
-  return (delimiter + "\n" + field + delimiter).trim();
+  return delimiter + field + delimiter;
 };
 
 const alternatePattern = (rows, cols) => {
-  const symbol = ["*", "-"];
-  let pattern = "";
+  const row = { 0: "*".repeat(cols) + "\n", 1: "-".repeat(cols) + "\n" };
 
-  for (let i = 0; i < rows; i++) {
-    pattern += symbol[i % 2].repeat(cols) + "\n";
-  }
-
-  return pattern.trim();
+  return masterReduce((acc, i) => acc + row[i % 2], rows);
 };
 
 const leftTriangle = (size) => {
-  return size === 0
-    ? ""
-    : (leftTriangle(size - 1) + "\n" + "*".repeat(size)).trim();
+  return (
+    masterReduce((acc, i) => acc + "*".repeat(i) + "\n", size) +
+    "*".repeat(size)
+  );
 };
 
 const leftEmptyTriangle = (size) => {
@@ -35,11 +36,15 @@ const leftEmptyTriangle = (size) => {
 
   return (
     "*\n" +
-    [..." ".repeat(size - 2)].reduce((acc, elem, i) => {
-      return (acc += "*" + " ".repeat(i) + "*\n");
-    }, "") +
-    "*".repeat(size).trim()
+    masterReduce((acc, i) => acc + "*" + " ".repeat(i) + "*\n", size - 2) +
+    "*".repeat(size)
   );
+};
+
+const leftAlternateTriangle = (size) => {
+  const row = { 0: "*", 1: "-" };
+
+  return masterReduce((acc, i) => acc + row[i % 2].repeat(i + 1) + "\n", size);
 };
 
 const func = {
@@ -48,13 +53,14 @@ const func = {
   alternate: alternatePattern,
   "left-triangle": leftTriangle,
   "left-empty-triangle": leftEmptyTriangle,
+  "left-alternate-triangle": leftAlternateTriangle,
 };
 
 const generatePattern = (args) => {
   const argsWithNoSpaces = args.filter((a) => a !== " ");
   const [operation, rows, cols] = argsWithNoSpaces;
 
-  return func[operation](Number(rows), Number(cols));
+  return func[operation](Number(rows), Number(cols)).trim();
 };
 
 module.exports = { generatePattern };
