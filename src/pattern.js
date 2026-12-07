@@ -30,11 +30,24 @@ const leftTriangle = (size) => {
     : (leftTriangle(size - 1) + "\n" + "*".repeat(size)).trim();
 };
 
+const leftEmptyTriangle = (size) => {
+  if (size <= 1) return filledRectangle(size, size);
+
+  return (
+    "*\n" +
+    [..." ".repeat(size - 2)].reduce((acc, elem, i) => {
+      return (acc += "*" + " ".repeat(i) + "*\n");
+    }, "") +
+    "*".repeat(size).trim()
+  );
+};
+
 const func = {
   "filled-rectangle": filledRectangle,
   "empty-rectangle": emptyRectangle,
   alternate: alternatePattern,
   "left-triangle": leftTriangle,
+  "left-empty-triangle": leftEmptyTriangle,
 };
 
 const generatePattern = (args) => {
