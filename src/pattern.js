@@ -19,11 +19,7 @@ const alternatePattern = (rows, cols) => {
   let pattern = "";
 
   for (let i = 0; i < rows; i++) {
-    if (i % 2 === 0) {
-      pattern += "*".repeat(cols) + "\n";
-    } else {
-      pattern += "-".repeat(cols) + "\n";
-    }
+    pattern += i % 2 === 0 ? "*".repeat(cols) + "\n" : "-".repeat(cols) + "\n";
   }
 
   return pattern.trim();
