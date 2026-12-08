@@ -295,9 +295,56 @@ const leftAlternateTriangle = () => {
   );
 };
 
+const rightAlignedTriangle = () => {
+  printTitle("Right aligned triangle");
+  test(
+    "Right aligned triangle with 0 size",
+    generatePattern,
+    ["right-triangle", 0],
+    "",
+  );
+  test(
+    "Right aligned triangle with 1 size",
+    generatePattern,
+    ["right-triangle", 1],
+    "*",
+  );
+  test(
+    "Right aligned triangle with 2 size",
+    generatePattern,
+    ["right-triangle", 2],
+    " *\n**",
+  );
+  test(
+    "Right aligned triangle with 3 size",
+    generatePattern,
+    ["right-triangle", 3],
+    "  *\n **\n***",
+  );
+  test(
+    "Right aligned triangle with 4 size",
+    generatePattern,
+    ["right-triangle", 4],
+    "   *\n  **\n ***\n****",
+  );
+  test(
+    "Right aligned triangle with 6 size",
+    generatePattern,
+    ["right-triangle", 6],
+    "     *\n    **\n   ***\n  ****\n *****\n******",
+  );
+  test(
+    "Right aligned triangle with 10 size",
+    generatePattern,
+    ["right-triangle", 10],
+    "         *\n        **\n       ***\n      ****\n     *****\n    ******\n   *******\n  ********\n *********\n**********",
+  );
+};
+
 filledRectangle();
 emptyRectangle();
 alternatePattern();
 leftTriangle();
 leftEmptyTriangle();
 leftAlternateTriangle();
+rightAlignedTriangle();
