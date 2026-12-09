@@ -1,4 +1,4 @@
-const { generatePattern } = require("./src/pattern");
+const { generatePattern } = require("./src/pattern2");
 
 const main = (...args) => {
   const pattern = generatePattern(args[0].slice(2));

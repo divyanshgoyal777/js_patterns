@@ -49,12 +49,12 @@ const rightAlignedTriangle = (n) =>
 
 const diamond = (s) => {
   const n = s % 2 === 0 ? s - 1 : s;
-  const top = range((n + 1) / 2, (i) => i).map(
+  const top = range(
+    (n + 1) / 2,
     (i) => spaces((n - 1) / 2 - i) + stars(2 * i + 1),
   );
-  const bottom = top.slice(0, -1).reverse();
 
-  return [...top, ...bottom];
+  return [...top, ...top.slice(0, -1).reverse()];
 };
 
 const hollowDiamond = (s) => {
@@ -63,12 +63,12 @@ const hollowDiamond = (s) => {
     (n + 1) / 2,
     (i) => spaces((n - 1) / 2 - i) + spacesBetweenStars(2 * i + 1),
   );
+
   return [...top, ...top.slice(0, -1).reverse()];
 };
 
 const angledHollowDiamond = (s) => {
   const n = s % 2 === 0 ? s - 1 : s;
-
   const top = range((n + 1) / 2, (i) => {
     const outer = spaces((n - 1) / 2 - i);
 
