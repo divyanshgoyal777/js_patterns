@@ -58,6 +58,8 @@ const rightAlignedTriangle = (size) => {
         ).trim();
 };
 
+const diamondPattern = (size) => {};
+
 const func = {
   "filled-rectangle": filledRectangle,
   "empty-rectangle": emptyRectangle,
@@ -66,6 +68,7 @@ const func = {
   "left-empty-triangle": leftEmptyTriangle,
   "left-alternate-triangle": leftAlternateTriangle,
   "right-triangle": rightAlignedTriangle,
+  diamond: diamondPattern,
 };
 
 const generatePattern = (args) => {

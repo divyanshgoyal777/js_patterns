@@ -341,6 +341,153 @@ const rightAlignedTriangle = () => {
   );
 };
 
+// const diamond = () => {
+//   printTitle("Diamond");
+//   test("Diamond with 0 size", generatePattern, ["diamond", 0], "");
+//   test("Diamond with 1 size", generatePattern, ["diamond", 1], "*");
+//   test("Diamond with 2 size", generatePattern, ["diamond", 2], "*");
+//   test("Diamond with 3 size", generatePattern, ["diamond", 3], " *\n***\n *");
+//   test("Diamond with 4 size", generatePattern, ["diamond", 4], " *\n***\n *");
+//   test(
+//     "Diamond with 5 size",
+//     generatePattern,
+//     ["diamond", 5],
+//     "  *\n ***\n*****\n ***\n  *",
+//   );
+//   test(
+//     "Diamond with 7 size",
+//     generatePattern,
+//     ["diamond", 7],
+//     "   *\n  ***\n *****\n*******\n *****\n  ***\n   *",
+//   );
+//   test(
+//     "Diamond with 10 size",
+//     generatePattern,
+//     ["diamond", 10],
+//     "    *\n   ***\n  *****\n *******\n*********\n *******\n  *****\n   ***\n    *",
+//   );
+// };
+
+// const hollowDiamond = () => {
+//   printTitle("Hollow Diamond");
+
+//   test(
+//     "Hollow Diamond with 0 size",
+//     generatePattern,
+//     ["hollow-diamond", 0],
+//     "",
+//   );
+
+//   test(
+//     "Hollow Diamond with 1 size",
+//     generatePattern,
+//     ["hollow-diamond", 1],
+//     "*",
+//   );
+
+//   test(
+//     "Hollow Diamond with 2 size",
+//     generatePattern,
+//     ["hollow-diamond", 2],
+//     "*",
+//   );
+
+//   test(
+//     "Hollow Diamond with 3 size",
+//     generatePattern,
+//     ["hollow-diamond", 3],
+//     " *\n* *\n *",
+//   );
+
+//   test(
+//     "Hollow Diamond with 4 size",
+//     generatePattern,
+//     ["hollow-diamond", 4],
+//     " *\n* *\n *",
+//   );
+
+//   test(
+//     "Hollow Diamond with 5 size",
+//     generatePattern,
+//     ["hollow-diamond", 5],
+//     "  *\n * *\n*   *\n * *\n  *",
+//   );
+
+//   test(
+//     "Hollow Diamond with 7 size",
+//     generatePattern,
+//     ["hollow-diamond", 7],
+//     "   *\n  * *\n *   *\n*     *\n *   *\n  * *\n   *",
+//   );
+
+//   test(
+//     "Hollow Diamond with 10 size",
+//     generatePattern,
+//     ["hollow-diamond", 10],
+//     "    *\n   * *\n  *   *\n *     *\n*       *\n *     *\n  *   *\n   * *\n    *",
+//   );
+// };
+
+// const angledHollowDiamond = () => {
+//   printTitle("Angled Hollow Diamond");
+
+//   test(
+//     "Angled Hollow Diamond with 0 size",
+//     generatePattern,
+//     ["angled-hollow-diamond", 0],
+//     "",
+//   );
+
+//   test(
+//     "Angled Hollow Diamond with 1 size",
+//     generatePattern,
+//     ["angled-hollow-diamond", 1],
+//     "*",
+//   );
+
+//   test(
+//     "Angled Hollow Diamond with 2 size",
+//     generatePattern,
+//     ["angled-hollow-diamond", 2],
+//     "*",
+//   );
+
+//   test(
+//     "Angled Hollow Diamond with 3 size",
+//     generatePattern,
+//     ["angled-hollow-diamond", 3],
+//     " *\n* *\n *",
+//   );
+
+//   test(
+//     "Angled Hollow Diamond with 4 size",
+//     generatePattern,
+//     ["angled-hollow-diamond", 4],
+//     " *\n* *\n *",
+//   );
+
+//   test(
+//     "Angled Hollow Diamond with 5 size",
+//     generatePattern,
+//     ["angled-hollow-diamond", 5],
+//     "  *\n / \\\n*   *\n \\ /\n  *",
+//   );
+
+//   test(
+//     "Angled Hollow Diamond with 7 size",
+//     generatePattern,
+//     ["angled-hollow-diamond", 7],
+//     "   *\n  / \\\n /   \\\n*     *\n \\   /\n  \\ /\n   *",
+//   );
+
+//   test(
+//     "Angled Hollow Diamond with 10 size",
+//     generatePattern,
+//     ["angled-hollow-diamond", 10],
+//     "    *\n   / \\\n  /   \\\n /     \\\n*       *\n \\     /\n  \\   /\n   \\ /\n    *",
+//   );
+// };
+
 filledRectangle();
 emptyRectangle();
 alternatePattern();
@@ -348,3 +495,6 @@ leftTriangle();
 leftEmptyTriangle();
 leftAlternateTriangle();
 rightAlignedTriangle();
+// diamond();
+// hollowDiamond();
+// angledHollowDiamond();
